@@ -26,9 +26,10 @@ import { createMasonryGrid } from './components/masonry-grid.js';
 import { fetchGalleryPhotos } from './api.js';
 import { initSearchAutocomplete } from './search.js';  // Supprimer selectGallery d'ici
 import { loadThumbnailsForCollections } from './thumbnails.js';
-import { 
-    loadRandomImage, 
-    loadRandomImageFromCollectionByName 
+import {
+    loadRandomImage,
+    loadRandomImageFromCollection,
+    loadRandomImageFromCollectionByName
 } from './images.js';
 
 // Expose global functions for onclick handlers
@@ -67,14 +68,18 @@ let globalCollections = [];
 
 window.createBottomActionBar = createBottomActionBar;
 
-window.onload = () => {
+document.addEventListener('DOMContentLoaded', () => {
     protectImages();
     mountHeader();
     mountFooter();
     mountPhotosModal();
     mountQuickBuyPopup();
+    // Image vedette du hero : chargée indépendamment de loadHierarchy() (le
+    // reste de la photothèque — miniatures, dossiers, recherche) pour ne pas
+    // attendre derrière ce travail d'arrière-plan. Voir loadHeroImage().
+    loadHeroImage();
     loadHierarchy();
-};
+});
 
 function protectImages() {
     document.addEventListener('contextmenu', e => {
@@ -147,6 +152,35 @@ function applyVisibility(collections, folders, config) {
     };
 }
 
+// Image vedette du hero (accueil) — indépendante de loadHierarchy() : n'a
+// besoin que de la petite config locale (collections-visibility.json), pas
+// de l'arbre complet des collections. Si la config a un
+// featured_collection_id (collection choisie dans l'admin), un seul appel
+// réseau suffit ; sinon on retombe sur l'ancienne résolution par nom, qui a
+// besoin de la hiérarchie (configs pas encore ré-enregistrées depuis
+// l'admin).
+async function loadHeroImage() {
+    if (!el('randomImage')) return;
+
+    try {
+        const visibilityConfig = await loadVisibilityConfig();
+        const featuredId   = visibilityConfig.featured_collection_id;
+        const featuredName = visibilityConfig.featured_collection || 'Scènes de vie';
+
+        if (featuredId) {
+            await loadRandomImageFromCollection(featuredId);
+        } else {
+            const hierarchyData = await fetchHierarchy();
+            const collections = extractGalleryIds(hierarchyData).filter(n => n.id != null && n.type !== 'folder');
+            await loadRandomImageFromCollectionByName(featuredName, collections);
+        }
+
+        updateImageInfo(featuredName);
+    } catch (err) {
+        console.error('loadHeroImage error', err);
+    }
+}
+
 async function loadHierarchy() {
     const hasGalleriesContainer = !!el('galleriesContainer');
     const hasFeaturedGrid = !!el('featuredPhotosGrid');
@@ -201,12 +235,10 @@ async function loadHierarchy() {
         }
         initModalListeners();
 
+        // Vedette affichée dans le hero (image) — chargée indépendamment,
+        // voir loadHeroImage(). Réutilisée ici pour l'album featured
+        // ci-dessous.
         const featuredName = visibilityConfig.featured_collection || 'Scènes de vie';
-
-        if (el('randomImage')) {
-            await loadRandomImageFromCollectionByName(featuredName, globalCollections);
-            updateImageInfo(featuredName);
-        }
 
         // Album featured sur la page d'accueil
         const featuredGrid = el('featuredPhotosGrid');
