@@ -111,11 +111,11 @@ export async function displayPhotos(photos, gridEl = null) {
         const title    = actionsEl.dataset.orderTitle;
         const imgUrl   = actionsEl.dataset.orderUrl;
 
-        // Bouton "Commander une impression" — ouvre directement le
-        // formulaire de commande par courriel (orderPrint), sans étape
-        // intermédiaire (MVP simplifié, 2026-10-05 : plus de panier).
+        // Bouton "Imprimer" — ouvre directement le formulaire de commande
+        // par courriel (orderPrint), sans étape intermédiaire (MVP
+        // simplifié, 2026-10-05 : plus de panier).
         const orderBtn = createButton({
-            label: 'Commander une impression',
+            label: 'Imprimer',
             variant: 'primary',
             size: 'md',
             onClick: (e) => {

@@ -10,7 +10,7 @@ function updateOrderBtn(title, imageUrl, photoId) {
         window.orderPrint(title, imageUrl, photoId);
     };
 
-    // V0 achat rapide 5$ — même photo que "Commander", livraison manuelle
+    // V0 achat rapide 5$ — même photo que "Imprimer", livraison manuelle
     // par courriel (pas d'automatisation de paiement, voir
     // js/components/quick-buy-popup.js).
     const quickBuyBtn = document.getElementById('quickBuyBtn');

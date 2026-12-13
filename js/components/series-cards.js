@@ -113,7 +113,7 @@ export const CIRCLE_ICON = '<svg width="20" height="20" viewBox="0 0 20 20" fill
 
 // Même cercle, mais plein et coloré par la saga de la série (2026-10-03) —
 // seul le CTA "Voir la série" des cartes série est concerné, pas CIRCLE_ICON
-// ailleurs (Commander, Shop...). Couleur posée en CSS via [data-color]
+// ailleurs (Imprimer, Impression...). Couleur posée en CSS via [data-color]
 // (assets/styles/components/series-cards.css), pas en style inline — même
 // pattern que .ac-spotlight__dot[data-color] (pages/accueil.css). Pas de
 // couleur associée → fallback noir (règle de base de .series-card__cta-dot).

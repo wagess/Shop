@@ -115,7 +115,7 @@ function renderGallery(photos) {
             <div class="serie-gallery__spotlight-text gap-4">
                 ${title ? `<h3 class="serie-gallery__spotlight-title m-0">${escapeHtml(title)}</h3>` : ''}
                 <button type="button" class="btn-soft btn-commander gap-2 py-0 pr-4 pl-6" data-order-photo-index="3">
-                    Commander
+                    Imprimer
                     ${CIRCLE_ICON}
                 </button>
             </div>
@@ -141,7 +141,7 @@ function renderGallery(photos) {
         });
     });
 
-    // "Commander" sur la photo spotlight (remplace "Voir en grand" — demande
+    // "Imprimer" sur la photo spotlight (remplace "Voir en grand" — demande
     // PO du 2026-09-24) : ouvre directement le formulaire de commande par
     // courriel (orderPrint, js/modal.js), contextualisé à cette photo précise.
     rows.querySelectorAll('[data-order-photo-index]').forEach(node => {

@@ -29,7 +29,7 @@
  *   disabled            (booléen) — bouton désactivé, style secondaire
  *
  * Usage :
- *   <shop-card heading="Tirages d'art" media-id="73" badge="…" cta="Commander un tirage" cta-icon shop-modal-btn>
+ *   <shop-card heading="Tirages d'art" media-id="73" badge="…" cta="Imprimer un tirage" cta-icon shop-modal-btn>
  *     <dl class="ac-shop-card__prices">…</dl>
  *   </shop-card>
  */
