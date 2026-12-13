@@ -68,16 +68,22 @@
     display: none;
 }
 
-/* Fixe (pas de suivi de souris comme .lightbox-close) — même position sur
-   mobile et desktop, aucun autre contrôle de la lightbox n'occupe ce coin.
-   z-index au-dessus de .lightbox-close (10001) : en desktop ce bouton suit
-   la souris sur tout l'écran (voir updateButtonPosition) et peut dériver
-   jusque dans ce coin — à égalité de z-index, le dernier ajouté au DOM
+/* Fixe (pas de suivi de souris comme .lightbox-close), centré horizontalement
+   avec son milieu sur le bord supérieur de la photo — sur mobile ça prend la
+   place de l'ancien bouton fermer (retiré, voir createMobileControls :
+   fermer se fait en tapant l'arrière-plan). `top` est recalculé en JS à
+   chaque chargement d'image (voir positionLightboxQuickBuy dans
+   js/modal.js) car la hauteur rendue dépend de l'orientation de la photo et
+   de l'écran ; la valeur ici n'est qu'un repli avant ce calcul. z-index
+   au-dessus de .lightbox-close (10001) : en desktop ce bouton suit la
+   souris sur tout l'écran (voir updateButtonPosition) et peut dériver
+   jusqu'ici — à égalité de z-index, le dernier ajouté au DOM
    (.lightbox-close, créé après) gagnerait le clic à la place du nôtre. */
 .lightbox-quick-buy {
     position: fixed;
-    top: 20px;
-    right: 20px;
+    top: 10px;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 10002;
     pointer-events: auto;
 }
@@ -118,12 +124,6 @@
     transform: translateY(-50%);
 }
 
-.mobile-close-btn {
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
 @media (max-width: 768px) {
     .lightbox-image {
         max-width: 95vw !important;
@@ -153,7 +153,4 @@
         height: 100px;
     }
     
-    .mobile-close-btn {
-        bottom: 20px;        
-    }
 }

@@ -11,6 +11,16 @@ const QUICK_BUY_ICON = '<svg width="20" height="20" viewBox="0 0 20 20" fill="no
 // Rebranche le bouton "Achat rapide" fixe de la lightbox sur la photo
 // actuellement affichée — appelé à l'ouverture et à chaque navigation
 // prev/next (voir openLightbox / navigateToPhoto).
+// Aligne le milieu du bouton "Achat rapide" sur le bord supérieur de la
+// photo affichée — la taille rendue de l'image varie selon son orientation
+// et la taille d'écran (voir les img.onload d'openLightbox/navigateToPhoto),
+// donc ce calcul se refait à chaque chargement plutôt qu'être fixé en CSS.
+function positionLightboxQuickBuy(img) {
+    const btn = document.querySelector('.lightbox-quick-buy');
+    if (!btn || !img) return;
+    btn.style.top = img.getBoundingClientRect().top + 'px';
+}
+
 function bindLightboxQuickBuy(title) {
     const btn = document.querySelector('.lightbox-quick-buy');
     if (!btn) return;
@@ -596,32 +606,21 @@ function addLightboxEvents(lightbox, closeBtn, img) {
     }
     
     if (isMobile) {
-        // Mode mobile : contrôles fixes
-        const mobileControls = createMobileControls();
-        
+        // Mode mobile : contrôles fixes (précédent/suivant + achat rapide,
+        // pas de bouton fermer dédié — voir createMobileControls). Taper
+        // l'arrière-plan ferme directement, comme la zone centrale sur
+        // desktop (voir handleClick plus bas).
+        createMobileControls();
+
         function handleClick(e) {
             if (e.target === lightbox || e.target === lightbox.querySelector('.lightbox-overlay') || e.target === img) {
-                const controls = document.querySelectorAll('.mobile-nav-btn');
-                const isVisible = controls[0] && controls[0].style.opacity !== '0';
-                
-                controls.forEach(btn => {
-                    btn.style.opacity = isVisible ? '0' : '1';
-                    btn.style.pointerEvents = isVisible ? 'none' : 'auto';
-                });
-                
-                if (!isVisible) {
-                    setTimeout(() => {
-                        controls.forEach(btn => {
-                            btn.style.opacity = '0.7';
-                        });
-                    }, 3000);
-                }
+                closeLightbox();
             }
         }
-        
+
         lightbox.addEventListener('click', handleClick);
         window._lightboxClickHandler = handleClick;
-        
+
     } else {
         // Mode desktop : comportement avec zones et bouton qui suit la souris
         function handleMouseMove(e) {
@@ -728,6 +727,8 @@ function navigateToPhoto(direction) {
                     this.style.maxHeight = '90vh';
                     this.style.width = 'auto';
                 }
+
+                positionLightboxQuickBuy(this);
             };
         }
     }
@@ -761,24 +762,14 @@ function createMobileControls() {
         navigateToPhoto('next');
     };
     
-    // Bouton fermer (centre haut)
-    const closeBtn = document.createElement('button');
-    closeBtn.className = 'mobile-nav-btn mobile-close-btn';
-    closeBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 8.58579L14.2929 4.29289C14.6834 3.90237 15.3166 3.90237 15.7071 4.29289C16.0976 4.68342 16.0976 5.31658 15.7071 5.70711L11.4142 10L15.7071 14.2929C16.0976 14.6834 16.0976 15.3166 15.7071 15.7071C15.3166 16.0976 14.6834 16.0976 14.2929 15.7071L10 11.4142L5.70711 15.7071C5.31658 16.0976 4.68342 16.0976 4.29289 15.7071C3.90237 15.3166 3.90237 14.6834 4.29289 14.2929L8.58579 10L4.29289 5.70711C3.90237 5.31658 3.90237 4.68342 4.29289 4.29289C4.68342 3.90237 5.31658 3.90237 5.70711 4.29289L10 8.58579Z"></path>
-    </svg>`;
-    closeBtn.title = 'Fermer';
-    closeBtn.onclick = (e) => {
-        e.stopPropagation();
-        closeLightbox();
-    };
-    
-    // Ajouter les boutons au body
+    // Pas de bouton fermer dédié sur mobile : le bouton "Achat rapide" prend
+    // sa place (centré, voir .lightbox-quick-buy dans lightbox.css — centré
+    // sur mobile et desktop) et fermer se fait en tapant l'arrière-plan
+    // (voir addLightboxEvents, comme sur desktop).
     document.body.appendChild(prevBtn);
     document.body.appendChild(nextBtn);
-    document.body.appendChild(closeBtn);
-    
-    return { prevBtn, nextBtn, closeBtn };
+
+    return { prevBtn, nextBtn };
 }
 
 export function openLightbox(imageUrl, title, photoIndex = 0) {
@@ -906,6 +897,8 @@ export function openLightbox(imageUrl, title, photoIndex = 0) {
                 this.style.width = 'auto';
             }
         }
+
+        positionLightboxQuickBuy(this);
     };
 }
 
