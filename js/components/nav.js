@@ -48,7 +48,7 @@ export function createNav() {
       <div class="ac-nav__shop-group">
         <button type="button" id="shop-button" class="btn-soft btn-commander ac-nav__shop gap-2 py-0 pr-4 pl-6" onclick="window.openShopModal()">
           ${ICONS.cart}
-          <span class="btn__label">Shop</span>
+          <span class="btn__label">Impression</span>
           <span id="shop-badge" class="ac-nav__shop-badge px-1">0</span>
         </button>
         <button type="button" id="shop-clear" class="ac-nav__shop-clear" onclick="window.clearShopPhoto()" title="Vider le shop" aria-label="Vider le shop">${ICONS.close}</button>
