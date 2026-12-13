@@ -12,12 +12,11 @@
    Taille/position/voile — alignés sur la maquette "ouverte" fournie le
    2026-10-04 (même jour, 3e passe) : Figma node 73:674 ("Layout Modale
    shop ouvert", le hero AVEC la modale par-dessus — pas seulement le shell
-   vide de 69:260 regardé au premier tour). Dans cette maquette, la modale
-   reste une carte "onglet" avec marges (1331/1440 ≈ 92% de large,
-   865/1024 ≈ 84.5% de haut, coins arrondis, ombre) — ni plein écran
-   (2e passe, écartée), ni un voile noir opaque (1re passe, trop fort).
-   L'impression de "recouvrir le hero" vient de deux effets Figma, pas de
-   la taille de la modale :
+   vide de 69:260 regardé au premier tour). La modale reste une carte
+   "onglet" avec marges (90% de large, 90% de haut, coins arrondis, ombre)
+   — ni plein écran (2e passe, écartée), ni un voile noir opaque (1re
+   passe, trop fort). L'impression de "recouvrir le hero" vient de deux
+   effets Figma, pas de la taille de la modale :
    - un voile sur TOUT le cadre (nav comprise), mais très léger :
      rgba(0,0,0,0.14), pas 0.25 ;
    - le hero lui-même s'estompe derrière (image à 80% d'opacité + fond
@@ -25,9 +24,12 @@
      par openShopSheet()/closeShopSheet() (shop-sheet.js), qui cible
      .ac-hero (pages/accueil.css) quand la page en a un ; no-op ailleurs.
 
-   Rayon 34px (token Figma --round-m) : différent du 20px vu sur le shell
-   vide de 69:260 — valeur de la maquette "ouverte", plus complète/récente,
-   retenue ici.
+   Rayon normalisé le 2026-12-13 sur --radius-firm (12px, docs/tokens.css)
+   plutôt que le 34px (token Figma --round-m, jamais porté dans ce fichier)
+   utilisé jusqu'ici : --radius-firm est le rayon de carte/modale déjà
+   utilisé partout ailleurs dans le projet (modal.css, gallery.css,
+   dropdown.css, series-cards.css, serie.css, accueil.css...) — .shop-sheet
+   était la seule exception avec une valeur ad hoc.
    ========================================================================== */
 
 .shop-sheet-overlay {
@@ -47,9 +49,9 @@
 
 .shop-sheet {
   background: var(--color-bg-primary);
-  width: min(1331px, 92.4vw);
-  height: min(865px, 84.5vh);
-  border-radius: 34px 34px 0 0;
+  width: 90vw;
+  height: 90vh;
+  border-radius: var(--radius-firm) var(--radius-firm) 0 0;
   box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.04), 0px 4px 12px 0px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
@@ -59,7 +61,7 @@
 }
 
 @media (max-width: 700px) {
-  .shop-sheet { width: 100%; border-radius: 20px 20px 0 0; }
+  .shop-sheet { width: 100%; }
 }
 
 /* Estompage du hero derrière la modale ouverte — voir note ci-dessus.
