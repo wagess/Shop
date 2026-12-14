@@ -1,111 +1,38 @@
-// Place ici tout le JS de ton <script> actuel, sans balise <script>.
-// (Copie-colle tout le contenu du <script> de stories.html ici, sans rien changer)
+import { fetchGalleryPhotos } from '../js/api.js';
 
-// Données des stories
-const stories = {
-    nature: {
-        title: "Évasion en Nature",
-        description: "Une immersion dans les paysages sauvages",
-        date: "Mars 2024",
-        photos: 5,
-        images: [
-            "https://www.photographie.stephanewagner.com/wp-content/uploads/2025/11/81490026.webp",
-            "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
-            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800",
-            "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800",
-            "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800",
-            "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800",
-            "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800",
-            "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800",
-            "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800",
-            "https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=800"
-        ],
-        captions: [
-            "Texte pour la photo 1",
-            "Texte pour la photo 2",
-            "Texte pour la photo 3",
-            "Texte pour la photo 4",
-            "Texte pour la photo 5",
-            "Texte pour la photo 6",
-            "Texte pour la photo 7",
-            "Texte pour la photo 8",
-            "Texte pour la photo 9",
-            "Texte pour la photo 10"
-        ],
-        templates: [ // Un template par slide
-            'caption-bottom',    // slide 1
-            'caption-overlay',   // slide 2
-            'default',           // slide 3
-            'caption-bottom',    // slide 4
-            'caption-overlay',   // slide 5
-            'default',           // slide 6
-            'caption-bottom',    // slide 7
-            'caption-overlay',   // slide 8
-            'default',           // slide 9
-            'caption-bottom'     // slide 10
-        ]
-    },
-    urban: {
-        title: "Ville en Mouvement",
-        description: "L'énergie urbaine capturée",
-        date: "Février 2024",
-        photos: 4,
-        images: [
-            "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800",
-            "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800",
-            "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800",
-            "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800"
-        ],
-        captions: [
-            "Texte pour la photo 1",
-            "Texte pour la photo 2",
-            "Texte pour la photo 3",
-            "Texte pour la photo 4"
-        ]
-    },
-    portrait: {
-        title: "Portraits Intimistes",
-        description: "Des regards qui racontent des histoires",
-        date: "Janvier 2024",
-        photos: 6,
-        images: [
-            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800",
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800",
-            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800",
-            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800",
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800",
-            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800"
-        ],
-        captions: [
-            "Texte pour la photo 1",
-            "Texte pour la photo 2",
-            "Texte pour la photo 3",
-            "Texte pour la photo 4",
-            "Texte pour la photo 5",
-            "Texte pour la photo 6"
-        ]
-    },
-    abstract: {
-        title: "Abstraction Créative",
-        description: "Jeux de lumières et de formes",
-        date: "Décembre 2023",
-        photos: 5,
-        images: [
-            "https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=800",
-            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800",
-            "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=800",
-            "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800",
-            "https://images.unsplash.com/photo-1553356084-58ef4a67b2a7?w=800"
-        ],
-        captions: [
-            "Texte pour la photo 1",
-            "Texte pour la photo 2",
-            "Texte pour la photo 3",
-            "Texte pour la photo 4",
-            "Texte pour la photo 5"
-        ]
-    }
-};
+// Escapades = collections réelles du dossier "Voyages" de la photothèque
+// (hiérarchie WP/LR, dossier id 3), remplace les 4 stories de démo
+// (Unsplash + légendes placeholder). Choisies pour la diversité
+// géographique et un nombre de photos suffisant ; à ajuster ici au besoin
+// — voir js/api.js fetchGalleryPhotos pour le mécanisme (même cache/file
+// d'attente que le reste du site).
+// date : saisie manuelle (l'API photo ne fournit aucune date de voyage,
+// juste titre/photo) — [à définir] en attendant les vraies dates.
+const ESCAPADE_COLLECTIONS = [
+    { id: 79, key: 'cuba',      name: 'Cuba',      date: '[à définir]' },
+    { id: 29, key: 'thailande', name: 'Thaïlande', date: '[à définir]' },
+    { id: 5,  key: 'bresil',    name: 'Brésil',    date: '[à définir]' },
+    { id: 78, key: 'sicile',    name: 'Sicile',    date: '[à définir]' },
+];
+const PHOTOS_PER_ESCAPADE = 8;
+
+// Rempli par loadEscapades() avant generateGallery() — voir DOMContentLoaded
+// en bas de fichier.
+let stories = {};
+
+async function loadEscapades() {
+    const entries = await Promise.all(ESCAPADE_COLLECTIONS.map(async ({ id, key, name, date }) => {
+        const photos = (await fetchGalleryPhotos(id)).slice(0, PHOTOS_PER_ESCAPADE);
+        return [key, {
+            title: name,
+            date,
+            photos: photos.length,
+            images: photos.map(p => p.full_size),
+            captions: photos.map(p => p.title || ''),
+        }];
+    }));
+    stories = Object.fromEntries(entries);
+}
 
 // Variables globales
 let currentStory = null;
@@ -126,7 +53,10 @@ const prevSlideBtn = document.getElementById('prevSlideBtn');
 const nextSlideBtn = document.getElementById('nextSlideBtn');
 const toast = document.getElementById('toast');
 
-// Générer la galerie
+// Générer la galerie — markup aligné sur .series-card (même structure
+// badge/gradient/content que js/components/series-cards.js, utilisé sur
+// l'accueil et /series.html, /serie.html) : badge = date plutôt qu'un
+// numéro d'ordre, meta = catégorie ("Escapades") plutôt que période.
 function generateGallery() {
     Object.keys(stories).forEach(storyId => {
         const story = stories[storyId];
@@ -134,17 +64,14 @@ function generateGallery() {
         card.className = 'story-card';
         card.setAttribute('data-story', storyId);
         card.innerHTML = `
-            <div class="story-image" style="background-image: url('${story.images[0]}')"></div>
-            <div class="story-info p-4">
-                <div class="story-title mb-2">${story.title}</div>
-                <div class="story-description">${story.description}</div>
-                <div class="story-meta mt-3">
-                    <span>📅 ${story.date}</span>
-                    <span>📸 ${story.photos} photos</span>
-                </div>
+            <div class="story-card__image" style="background-image: url('${story.images[0]}')"></div>
+            <div class="story-card__gradient"></div>
+            <span class="story-card__badge py-2 px-3">📅 ${story.date}</span>
+            <div class="story-card__content p-8">
+                <p class="story-card__meta m-0">Escapades — ${story.photos} photos</p>
+                <h3 class="story-card__title mt-2">${story.title}</h3>
             </div>
         `;
-        // Correction ici :
         card.addEventListener('click', () => {
             currentSlideIndex = 0;
             openStory(storyId);
@@ -154,61 +81,28 @@ function generateGallery() {
     });
 }
 
-// Exemple de fonction de rendu de slide selon le template
-function renderStorySlide(image, caption, template = 'default', title = '', index = 0) {
-    console.log(`slide ${index + 1} : template = ${template}`);
-    switch (template) {
-        case 'caption-bottom':
-            return `
-                <div class="story-slide">
-                    <img src="${image}" alt="${title} - Photo ${index + 1}">
-                    <div class="story-caption bottom mt-8 py-3 px-5">${caption || ''}</div>
-                </div>
-            `;
-        case 'caption-overlay':
-            return `
-                <div class="story-slide overlay">
-                    <img src="${image}" alt="${title} - Photo ${index + 1}">
-                    <div class="story-caption overlay mt-8 py-3 px-5">${caption || ''}</div>
-                </div>
-            `;
-        // ...dans renderStorySlide...
-        case 'caption-paysage':
-            return `
-                <div class="story-slide paysage p-0">
-                    <div class="paysage-caption-container pt-8 px-8 pb-3">
-                        ${caption ? `<div class="story-caption paysage m-0 p-0">${caption}</div>` : ''}
-                    </div>
-                    <div class="paysage-image-container pb-8">
-                        <img src="${image}" alt="${title} - Photo ${index + 1}" class="paysage-img">
-                    </div>
-                </div>
-            `;
-        default:
-            return `
-                <div class="story-slide">
-                    ${caption ? `<div class="story-caption mt-8 py-3 px-5">${caption}</div>` : ''}
-                    <img src="${image}" alt="${title} - Photo ${index + 1}">
-                </div>
-            `;
-    }
+// Légende standardisée (2026-12-13) : un seul traitement pour toutes les
+// photos de toutes les stories (remplace les 4 variantes historiques —
+// bottom/overlay/paysage/par défaut — incohérentes d'une slide à l'autre).
+// Voir stories.css pour le style de .story-caption.
+function renderStorySlide(image, caption, title = '', index = 0) {
+    return `
+        <div class="story-slide">
+            <img src="${image}" alt="${title} - Photo ${index + 1}">
+            ${caption ? `<div class="story-caption pt-13 px-6 pb-6">${caption}</div>` : ''}
+        </div>
+    `;
 }
 
 // Ouvrir une story
 function openStory(storyId) {
     currentStory = stories[storyId];
-    const globalTemplate = currentStory.template || 'default';
 
-    // Générer les slides avec le template choisi pour chaque slide
+    // Générer les slides
     storySlides.innerHTML = '';
     currentStory.images.forEach((image, index) => {
         const caption = currentStory.captions && currentStory.captions[index] ? currentStory.captions[index] : '';
-        // Correction ici : on vérifie que le template existe à cet index, pas juste sa valeur
-        let slideTemplate = globalTemplate;
-        if (currentStory.templates && typeof currentStory.templates[index] !== 'undefined') {
-            slideTemplate = currentStory.templates[index];
-        }
-        storySlides.innerHTML += renderStorySlide(image, caption, slideTemplate, currentStory.title, index);
+        storySlides.innerHTML += renderStorySlide(image, caption, currentStory.title, index);
     });
 
     // Générer les barres de progression
@@ -483,9 +377,10 @@ document.addEventListener('click', (e) => {
 });
 
 // Charger une story depuis l'URL au démarrage
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+    await loadEscapades();
     generateGallery();
-    
+
     const urlParams = new URLSearchParams(window.location.search);
     const storyId = urlParams.get('story');
     const slideIndex = urlParams.get('slide');

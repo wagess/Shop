@@ -3,10 +3,10 @@
    à la mécanique JS (stories.js) : tous les sélecteurs qu'il pilote par id
    (#gallery, #storiesViewer, #storySlides, #storyProgress, #shareOptions,
    #shareBtn, #closeBtn, #prevSlideBtn, #nextSlideBtn, #toast) et par classe
-   (.story-card, .story-image, .story-info, .story-title, .story-description,
-   .story-meta, .story-slide + variantes overlay/paysage, .story-caption +
-   variantes, .paysage-*, .progress-bar/.progress-fill, .share-option,
-   .active, .show) restent inchangés — seules leurs règles CSS changent ici.
+   (.story-card + sous-éléments __image/__gradient/__badge/__content/__meta/
+   __title, .story-slide, .story-caption, .progress-bar/.progress-fill,
+   .share-option, .active, .show) restent inchangés — seules leurs règles
+   CSS changent ici.
 
    Page (galerie, en-tête) : bascule sur le thème clair Sigma (.ac-page,
    tokens docs/tokens.css, Lora/DM Sans via pages/accueil.css déjà chargé
@@ -38,9 +38,14 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 
-/* Carte photo — même traitement que .series-card (composant partagé
-   accueil/séries/série) : image plein cadre, dégradé bas, titre serif en
-   surimpression. Pas de nouveau pattern de carte inventé. */
+/* Carte photo — même structure que .series-card (composant partagé
+   accueil/séries/série, voir js/components/series-cards.js +
+   series-cards.css) : image plein cadre, dégradé bas, badge coin
+   haut-gauche, titre serif en surimpression. Seule différence
+   volontaire : le badge affiche une date (📅, voir generateGallery()
+   dans stories.js) plutôt qu'un numéro d'ordre, et le meta une catégorie
+   ("Escapades — N photos") plutôt qu'une période. Pas de nouveau pattern
+   de carte inventé. */
 .story-card {
     position: relative;
     border-radius: var(--radius-firm);
@@ -54,60 +59,53 @@
 .story-card:hover {
     transform: translateY(-4px);
 }
-.story-image {
+.story-card__image {
     position: absolute;
     inset: 0;
     background-size: cover;
     background-position: center;
     transition: transform 0.4s ease;
 }
-.story-card:hover .story-image {
+.story-card:hover .story-card__image {
     transform: scale(1.04);
 }
-/* Dégradé bas (même valeurs que .series-card__gradient, series-cards.css)
-   — pseudo-élément plutôt qu'un div ajouté : aucune structure de
-   generateGallery() (stories.js) à toucher. */
-.story-card::after {
-    content: "";
+.story-card__gradient {
     position: absolute;
     inset: 0;
     background: linear-gradient(0deg, rgba(13,13,13,0.75) 0%, rgba(13,13,13,0) 55%);
     pointer-events: none;
 }
-/* Spacing (p-4) posé en classe utilitaire sur le HTML (voir stories.js). */
-.story-info {
+/* Spacing (py-2 px-3) posé en classe utilitaire sur le HTML — mêmes
+   valeurs que .series-card__badge (series-cards.css). */
+.story-card__badge {
+    position: absolute;
+    top: 20px; left: 20px;
+    border-radius: var(--radius-circular);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    letter-spacing: 2.2px;
+}
+/* Spacing (p-8) posé en classe utilitaire sur le HTML. */
+.story-card__content {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    z-index: 2;
     color: var(--color-on-accent);
 }
-/* Spacing (mb-2) posé en classe utilitaire sur le HTML. */
-.story-title {
-    font-family: var(--ac-font-serif);
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 1.2;
-}
-.story-description {
-    font-size: 14px;
-    line-height: 1.4;
-    color: rgba(255,255,255,0.75);
-    /* Coupe proprement une description longue plutôt que de gonfler la
-       carte — contenu réel conservé (visible en entier dans la visionneuse
-       via la caption), juste tronqué dans l'aperçu galerie. */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-/* Spacing (mt-3) posé en classe utilitaire sur le HTML. */
-.story-meta {
-    display: flex;
-    justify-content: space-between;
+/* Spacing (m-0) posé en classe utilitaire sur le HTML. */
+.story-card__meta {
     font-size: 11px;
     letter-spacing: 1.65px;
     text-transform: uppercase;
     color: var(--ac-accent-warm);
+}
+/* Spacing (mt-2) posé en classe utilitaire sur le HTML. */
+.story-card__title {
+    font-family: var(--ac-font-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
 }
 
 /* ── Visionneuse plein écran ── */
@@ -230,87 +228,27 @@
     object-position: center;
     z-index: 1;
 }
-/* Pour que le texte reste lisible au-dessus de l'image.
-   Spacing (mt-8 py-3 px-5) posé en classe utilitaire sur le HTML — sur les
-   4 variantes (bottom/overlay/paysage/par défaut), voir stories/stories.js.
-   .story-caption.bottom garde son padding en em (pas un multiple de 4px,
-   hors échelle par nature) et .story-caption.paysage son p-0/m-0 propres,
-   tous deux plus spécifiques donc toujours prioritaires. */
+/* Légende standardisée (2026-12-13) : un seul traitement pour toutes les
+   photos de toutes les stories, remplace les 4 variantes historiques
+   (bottom/overlay/paysage/par défaut — voir stories.js) qui rendaient
+   chaque slide visuellement incohérente avec la suivante. Scrim en
+   dégradé ancré en bas pour garder la photo visible ; coins bas alignés
+   sur ceux de .story-slide (même --radius-firm, clippé par son
+   overflow:hidden). Spacing (pt-13 px-6 pb-6) posé en classe utilitaire
+   sur le HTML, voir stories.js. */
 .story-caption {
-    position: relative;
+    position: absolute;
     z-index: 2;
+    left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+    border-radius: 0 0 var(--radius-firm) var(--radius-firm);
+    color: var(--color-on-accent);
     font-family: var(--font-family-base);
-    font-size: 1.1rem;
-    color: #fff;
-    text-align: center;
-    text-shadow: 0 2px 8px #000, 0 0 10px #000;
-    background: rgba(0,0,0,0.5);
-    border-radius: var(--radius-firm);
-    max-width: 90%;
-}
-/* Templates distingués par leur mise en page (bas / plein écran / inline), pas par la couleur */
-.story-caption.bottom {
-    background: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    position: absolute;
-    bottom: 0;
-    left: 0; right: 0;
-    border-radius: 0;
-    padding: 1em;
-}
-/* Spacing (p-0) posé en classe utilitaire sur le HTML. */
-.story-slide.paysage {
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: stretch;
-    height: 100%;
-    width: 100%;
-    position: relative;
-    top: 0; left: 0;
-    overflow: hidden;
-    z-index: 1;
-}
-/* Spacing (pt-8 px-8 pb-3 — 30px arrondi à l'index 8/32px) posé en classe
-   utilitaire sur le HTML. */
-.paysage-caption-container {
-    z-index: 2;
-}
-/* Spacing (m-0 p-0) posé en classe utilitaire sur le HTML. */
-.story-caption.paysage {
-    background: none;
-    color: var(--color-text-primary);
-    font-family: var(--ac-font-serif);
-    font-size: 1.3rem;
+    font-size: var(--font-body-caption-size);
+    font-weight: var(--font-body-caption-weight);
+    line-height: var(--font-body-caption-line-height);
+    letter-spacing: var(--font-body-caption-letter-spacing);
     text-align: left;
-    text-shadow: none;
-}
-/* Spacing (pb-8) posé en classe utilitaire sur le HTML. */
-.paysage-image-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-}
-.paysage-img {
-    width: 90%;
-    max-width: 600px;
-    border-radius: var(--radius-firm);
-    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-    object-fit: cover;
-    object-position: center;
-}
-.story-slide.overlay .story-caption.overlay {
-    background: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5em;
-    border-radius: 0;
 }
 
 @keyframes fadeIn {
