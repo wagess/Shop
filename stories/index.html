@@ -52,16 +52,23 @@
     </section>
     <!-- Stories Viewer -->
     <div class="stories-viewer" id="storiesViewer">
-        <div class="story-header p-5">
-            <div class="story-actions gap-4">
-                <button class="story-close p-0" id="closeBtn" title="Fermer">×</button>
-            </div>
-            <div class="story-progress gap-1 m-5" id="storyProgress"></div>
-            <div class="story-actions gap-4">
-                <button class="story-btn py-2 px-4" id="shareBtn" title="Partager">🔗</button>
-            </div>
-        </div>
+        <!-- Fond flou (2026-12-13, gabarit Courrier International) : photo
+             aléatoire de la story courante, posée/choisie par openStory()
+             (stories.js) — voir .stories-backdrop (stories.css). -->
+        <div class="stories-backdrop" id="storyBackdrop"></div>
         <div class="story-content p-5">
+            <!-- Stepper/actions intégrés en haut de la carte (overlay,
+                 plus une barre pleine largeur séparée) — mêmes éléments
+                 pilotés par id, voir stories.js. -->
+            <div class="story-header p-5">
+                <div class="story-actions gap-4">
+                    <button class="story-close p-0" id="closeBtn" title="Fermer">×</button>
+                </div>
+                <div class="story-progress gap-1 m-5" id="storyProgress"></div>
+                <div class="story-actions gap-4">
+                    <button class="story-btn py-2 px-4" id="shareBtn" title="Partager">🔗</button>
+                </div>
+            </div>
             <div class="story-slides" id="storySlides"></div>
             <button class="nav-btn prev-btn" id="prevSlideBtn">‹</button>
             <button class="nav-btn next-btn" id="nextSlideBtn">›</button>

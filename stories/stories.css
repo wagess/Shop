@@ -6,7 +6,10 @@
    (.story-card + sous-éléments __image/__gradient/__badge/__content/__meta/
    __title, .story-slide, .story-caption, .progress-bar/.progress-fill,
    .share-option, .active, .show) restent inchangés — seules leurs règles
-   CSS changent ici.
+   CSS changent ici. Exception (2026-12-13) : .story-slide--cover/--text et
+   .story-cover__* sont de nouveaux types de slide (gabarit Courrier
+   International, voir plus bas) — ajoutés en classes modificatrices de
+   .story-slide, pas une refonte des sélecteurs existants.
 
    Page (galerie, en-tête) : bascule sur le thème clair Sigma (.ac-page,
    tokens docs/tokens.css, Lora/DM Sans via pages/accueil.css déjà chargé
@@ -106,7 +109,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    background: #000; /* repli si la photo de fond (.stories-backdrop) ne charge pas */
     z-index: 1000;
     display: none;
     flex-direction: column;
@@ -115,12 +118,42 @@
 .stories-viewer.active {
     display: flex;
 }
-/* Spacing (p-5) posé en classe utilitaire sur le HTML. */
+/* Fond flou (2026-12-13, gabarit Courrier International) : photo
+   aléatoire de la story courante (posée par openStory(), stories.js),
+   floutée et assombrie pour que la carte reste lisible par-dessus.
+   ::after plutôt qu'un filter direct sur l'élément : filter: blur()
+   réduirait aussi le contraste du scrim si on le posait sur le même
+   calque que le fond. */
+.stories-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) brightness(0.7);
+    transform: scale(1.15); /* cache les bords adoucis par le blur */
+}
+.stories-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+/* Stepper/actions intégrés en haut de la carte plutôt qu'une barre pleine
+   largeur séparée (2026-12-13, gabarit Courrier International) : overlay
+   centré sur .story-content, même largeur/centrage que .story-slides
+   (max-width 500px) pour rester aligné avec la carte. Spacing (p-5) posé
+   en classe utilitaire sur le HTML. */
 .story-header {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 0, 0, 0.7);
 }
 /* Spacing (gap-1 m-5 — 5px arrondi à l'index 1/4px) posé en classe
    utilitaire sur le HTML. */
@@ -184,13 +217,14 @@
     flex-grow: 1;
     display: flex;
     justify-content: center;
-    align-items: start;
+    align-items: stretch; /* hauteur de la carte en flex (2026-12-13) — plus un 75vh fixe, elle occupe tout l'espace vertical disponible */
     position: relative;
+    z-index: 1; /* au-dessus de .stories-backdrop (z-index: 0) */
 }
 .story-slides {
     position: relative;
     width: 100%;
-    height: 75vh;
+    height: 100%;
     max-width: 500px;
     overflow: hidden;
 }
@@ -240,6 +274,54 @@
     line-height: var(--font-body-caption-line-height);
     letter-spacing: var(--font-body-caption-letter-spacing);
     text-align: left;
+}
+
+/* ── Slide "cover" (gabarit Courrier International, 2026-12-13) ──────────
+   Photo + titre en surimpression, mot de catégorie accentué — 1re slide
+   d'une micro-histoire. Badge même pattern que .story-card__badge
+   (pastille translucide coin haut-gauche), ici avec une date plutôt
+   qu'un numéro. */
+.story-cover__badge {
+    position: absolute;
+    z-index: 2;
+    top: 70px; left: 20px; /* sous .story-header (bouton fermer ~60px de haut) pour ne pas s'y superposer */
+    border-radius: var(--radius-circular);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    letter-spacing: 2.2px;
+}
+.story-cover__headline {
+    position: absolute;
+    z-index: 2;
+    left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1) 70%, rgba(0, 0, 0, 0));
+    border-radius: 0 0 var(--radius-firm) var(--radius-firm);
+    color: var(--color-on-accent);
+    font-family: var(--font-family-base);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.25;
+    text-align: left;
+}
+.story-cover__category {
+    color: var(--ac-accent-warm);
+}
+
+/* ── Slide "text" (gabarit Courrier International, 2026-12-13) ───────────
+   Pas de photo : fond noir plein cadre, paragraphes centrés verticalement,
+   défilement si le texte dépasse la hauteur du cadre. */
+.story-slide--text {
+    justify-content: center;
+    align-items: stretch;
+    overflow-y: auto;
+}
+.story-slide--text p {
+    color: var(--color-on-accent);
+    font-family: var(--font-family-base);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 @keyframes fadeIn {

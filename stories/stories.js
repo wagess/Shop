@@ -16,29 +16,65 @@ const ESCAPADE_COLLECTIONS = [
 ];
 const PHOTOS_PER_ESCAPADE = 8;
 
-// Micro-histoires = même gabarit que les Escapades (visionneuse swipe,
-// légende courte par photo), chaque micro-histoire traitée comme une
-// série à part avec un résumé condensé — PAS le gabarit article long
-// format (micro-histoire.html/micro-histoires-data.js) : ces fichiers
-// sont volontairement conservés inutilisés pour un futur blog (demande
-// PO du 2026-12-13), le texte long n'est pas réutilisé ici. Résumé écrit
-// à partir du texte original (photographie.stephanewagner.com/la-chaise/),
-// pas du contenu inventé.
+// Micro-histoires — gabarit inspiré de Courrier International (demande PO
+// du 2026-12-13, voir https://www.courrierinternational.com/stories/
+// musique-prets-a-tout-pour-rencontrer-leur-audio-twin-spotify_294460) :
+// 3 types de slides dans la même visionneuse swipe qu'Escapades plutôt
+// qu'un seul type "photo" —
+//   - cover  : photo + titre en surimpression (mot de catégorie accentué)
+//   - text   : fond noir plein écran, pas de photo, paragraphes centrés
+//   - photo  : photo + légende courte (seul type utilisé par Escapades)
+// Texte repris tel quel de micro-histoires-data.js (même source,
+// photographie.stephanewagner.com/la-chaise/) — ce fichier n'est donc plus
+// "inutilisé" comme indiqué précédemment, juste restructuré en slides
+// plutôt qu'en scroll continu. micro-histoire.html (gabarit article long
+// format/scroll) reste conservé à part pour un futur blog séparé.
 const MICRO_HISTOIRES_SUMMARY = {
     'la-chaise-buissonniere': {
         title: 'La chaise buissonnière',
         date: '5 juin 2026',
-        images: [
-            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0163.webp',
-            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0118-uai-1731x973.webp',
-            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0171-uai-1731x973.webp',
-            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0033-uai-1731x973.webp',
-        ],
-        captions: [
-            "Dans une roulotte abandonnée du Vermont, un vieux pupitre d'école mis en scène avec une précision troublante.",
-            "Sur le chemin, un cheval tout droit sorti d'une bande dessinée de Lucky Luke.",
-            "À l'intérieur, une mascarade silencieuse : un symbole d'apprentissage qu'on dirait oblitéré à dessein.",
-            "Je reste scotché à cette mise en scène, à fantasmer sur son avant… et son après.",
+        slides: [
+            {
+                type: 'cover',
+                image: 'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0163.webp',
+                category: 'Micro-histoires',
+                title: 'La chaise buissonnière',
+            },
+            { type: 'text', paragraphs: [
+                'Concord, une bourgade de quelques 1100 habitants, est une petite ville américaine située dans le Comté d’Essex, dans le Vermont. La scène se passe autour de mai 2016 …',
+                'Je trouve la symbolique de cette scène très forte au moment où l\'intelligence artificielle domine le paysage médiatique, technologique et scolaire ! Elle évoque de manière assez évidente cette tendance à reléguer notre propre intelligence au banc d’une école désuète où les médias remplacent les professeurs, où le savoir long-terme perd en consistance et le sens critique est de plus en plus léger.',
+            ] },
+            { type: 'text', paragraphs: [
+                'C’était une simple sortie de week-end, un voyage outre frontière, de l’autre côté des lignes canadiennes, dans l’État du Vermont. Il n’y avait pas de programme particulier et c’est toujours ce qui donne son charme à ces courtes virées. Une petite fermette isolée dans la vaste campagne du Vermont; une herbe grasse et fraîche; des chevaux paisibles et des poules en liberté nous fournissant des oeufs frais; un beurre local d’une qualité surprenante. Le cliché était complet pour agrémenter notre petite escapade rurale.',
+                'C’est en sillonnant les environs de ce havre de simplicité que je suis intrigué par un cheval tout droit sorti d’une BD de Lucky Luke. Dans le champ d’à côté, se trouve une roulotte dont le supposé locataire aurait pu être notre Jolly Jumper solitaire à qui je venais de donner une bouchée de foin, et bien non ?!',
+            ] },
+            {
+                type: 'photo',
+                image: 'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0118-uai-1731x973.webp',
+                caption: "Sur le chemin, un cheval tout droit sorti d'une bande dessinée de Lucky Luke.",
+            },
+            { type: 'text', paragraphs: [
+                'La roulotte en aluminium de couleur gris métallisé et aux formes parfaitement arrondies mais abîmées par le temps a l’allure d’un objet futuriste dont le design était courant dans les années 70. Percé de trous réguliers, ornementé de fentes et de bandes d’aérations, le conteneur se révèle être plutôt un bloc de stockage, fourre-tout dans lequel j’imagine trouver antiquités et vieilleries locales, ce qui est plutôt commun dans la région qui regorge de ce genre de cavernes d’ali baba pour touristes.',
+                'Mon regard est attiré comme un aimant vers cette mystérieuse boîte. Je suis certain d’y trouver mille choses et cela excite ma curiosité ! Un temps d’adaptation optique dû au contraste lumineux entre l’extérieur ensoleillé et la pénombre caverneuse de la remorque oblige la transition entre ce que je visualisais mentalement et ce qui va être révélé dans l’instant. Un vide au milieu duquel je vois ce banc datant d’une autre époque et placé au milieu de l’espace avec une précision presque préméditée. Cette mise en scène m’intrigue et me fait sourire béatement.',
+            ] },
+            { type: 'text', paragraphs: [
+                'Il y avait quelque chose d’orwellien dans cette scène, c’était comme si le secret que je venais de découvrir me révélait toute une mascarade qui consistait en une omerta silencieuse dont le sombre objectif est d’oblitérer le moindre symbole d’apprentissage. J’y voyais presque un message apocalyptique.',
+                'L’autre contraste saisissant, pour moi européen vivant en amérique du nord, était que je voyais en ce pupitre d’école la représentation symbolique d’une vieille europe que seuls mes parents avaient peut-être connus. Ces bancs d’école dont le siège est solidaire de la table sont généralement désuets et n’existent quasiment plus de mon vivant, me semble-t-il ?!',
+            ] },
+            {
+                type: 'photo',
+                image: 'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0171-uai-1731x973.webp',
+                caption: "À l'intérieur, une mascarade silencieuse : un symbole d'apprentissage qu'on dirait oblitéré à dessein.",
+            },
+            { type: 'text', paragraphs: [
+                'Je reste scotché à la mise en scène et fantasme sur l’avant … ou l’après ! Que fait donc cet objet insolite dans cet endroit ? Qui l’a placé là et surtout, pourquoi l’avoir placé au centre de cette remorque d’une manière si méticuleuse ? Est-ce la trace d’une étrange histoire de village que l’on veut faire oublier ? Est-ce la preuve d’un autre dessin d’une sombre politique que je ne saurai comprendre ? J’y voyais presque quelque chose de Lynchien et mon imaginaire fantasmait à tout va sur des scénarios dignes d’un épisode de Twin Peaks.',
+                'Lorsque je me retire de cette enveloppe métallique et poussiéreuse, je me reconnecte avec la réalité bucolique environnante. Empreint d’un sentiment d’abandon qui ne durera pas, je retrouve mes amis de la ferme et leur petite fille de 6 ans qui de son sourire prometteur et authentique me rappelle que l’avenir de notre éducation se perpétue juste en face de moi dans une version bien plus humaine que nos vies numériqes.',
+            ] },
+            {
+                type: 'photo',
+                image: 'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0033-uai-1731x973.webp',
+                caption: "Je reste scotché à cette mise en scène, à fantasmer sur son avant… et son après.",
+            },
         ],
     },
 };
@@ -77,6 +113,7 @@ let touchEndX = 0;
 const gallery = document.getElementById('gallery');
 const microHistoiresGallery = document.getElementById('microHistoiresGallery');
 const storiesViewer = document.getElementById('storiesViewer');
+const storyBackdrop = document.getElementById('storyBackdrop');
 const storySlides = document.getElementById('storySlides');
 const storyProgress = document.getElementById('storyProgress');
 const shareOptions = document.getElementById('shareOptions');
@@ -122,15 +159,16 @@ function generateMicroHistoiresGallery() {
     if (!microHistoiresGallery) return;
     Object.keys(MICRO_HISTOIRES_SUMMARY).forEach(storyId => {
         const story = stories[storyId];
+        const photoCount = story.slides.filter(s => s.type !== 'text').length;
         const card = document.createElement('div');
         card.className = 'story-card';
         card.setAttribute('data-story', storyId);
         card.innerHTML = `
-            <div class="story-card__image" style="background-image: url('${story.images[0]}')"></div>
+            <div class="story-card__image" style="background-image: url('${story.slides[0].image}')"></div>
             <div class="story-card__gradient"></div>
             <span class="story-card__badge py-2 px-3">📅 ${story.date}</span>
             <div class="story-card__content p-8">
-                <p class="story-card__meta m-0">Micro-histoires — ${story.images.length} photos</p>
+                <p class="story-card__meta m-0">Micro-histoires — ${photoCount} photos</p>
                 <h3 class="story-card__title mt-2">${story.title}</h3>
             </div>
         `;
@@ -143,33 +181,71 @@ function generateMicroHistoiresGallery() {
     });
 }
 
-// Légende standardisée (2026-12-13) : un seul traitement pour toutes les
-// photos de toutes les stories (remplace les 4 variantes historiques —
-// bottom/overlay/paysage/par défaut — incohérentes d'une slide à l'autre).
-// Voir stories.css pour le style de .story-caption.
-function renderStorySlide(image, caption, title = '', index = 0) {
+// Légende standardisée (2026-12-13) pour les slides "photo" : un seul
+// traitement pour toutes les photos (remplace les 4 variantes historiques
+// — bottom/overlay/paysage/par défaut — incohérentes d'une slide à
+// l'autre). "cover" et "text" sont les 2 autres types possibles — voir
+// MICRO_HISTOIRES_SUMMARY plus haut et stories.css pour leurs styles
+// (.story-cover__*, .story-slide--text).
+function renderStorySlide(slide, story, index = 0) {
+    if (slide.type === 'cover') {
+        return `
+            <div class="story-slide story-slide--cover">
+                <img src="${slide.image}" alt="${slide.title}">
+                <span class="story-cover__badge py-2 px-3">📅 ${story.date}</span>
+                <h2 class="story-cover__headline pt-13 px-6 pb-6">
+                    <span class="story-cover__category">${slide.category}.</span> ${slide.title}
+                </h2>
+            </div>
+        `;
+    }
+    if (slide.type === 'text') {
+        return `
+            <div class="story-slide story-slide--text pt-13 px-6 pb-6">
+                ${slide.paragraphs.map(p => `<p class="m-0 mb-4">${p}</p>`).join('')}
+            </div>
+        `;
+    }
     return `
         <div class="story-slide">
-            <img src="${image}" alt="${title} - Photo ${index + 1}">
-            ${caption ? `<div class="story-caption pt-13 px-6 pb-6">${caption}</div>` : ''}
+            <img src="${slide.image}" alt="${story.title} - Photo ${index + 1}">
+            ${slide.caption ? `<div class="story-caption pt-13 px-6 pb-6">${slide.caption}</div>` : ''}
         </div>
     `;
+}
+
+// Escapades n'a qu'un type de slide ("photo", simple liste de photos —
+// voir MICRO_HISTOIRES_SUMMARY plus haut pour pourquoi Micro-histoires en
+// a 3) : pas de champ `slides`, on le dérive ici de images[]/captions[].
+function getStorySlides(story) {
+    return story.slides || story.images.map((image, i) => ({
+        type: 'photo',
+        image,
+        caption: story.captions?.[i] || '',
+    }));
 }
 
 // Ouvrir une story
 function openStory(storyId) {
     currentStory = stories[storyId];
+    const slides = getStorySlides(currentStory);
+
+    // Fond flou (2026-12-13, gabarit Courrier International) : une photo
+    // aléatoire parmi celles de la story (slides "cover"/"photo" — les
+    // slides "text" n'ont pas d'image), fixe pour toute la durée de la
+    // story. Voir .stories-backdrop (stories.css).
+    const slideImages = slides.map(s => s.image).filter(Boolean);
+    if (slideImages.length) {
+        const randomImage = slideImages[Math.floor(Math.random() * slideImages.length)];
+        storyBackdrop.style.backgroundImage = `url('${randomImage}')`;
+    }
 
     // Générer les slides
-    storySlides.innerHTML = '';
-    currentStory.images.forEach((image, index) => {
-        const caption = currentStory.captions && currentStory.captions[index] ? currentStory.captions[index] : '';
-        storySlides.innerHTML += renderStorySlide(image, caption, currentStory.title, index);
-    });
+    storySlides.innerHTML = slides.map((slide, index) => renderStorySlide(slide, currentStory, index)).join('');
 
     // Générer les barres de progression
     storyProgress.innerHTML = '';
-    currentStory.images.forEach(() => {
+    slides.forEach(() => {
         const bar = document.createElement('div');
         bar.className = 'progress-bar';
         bar.innerHTML = '<div class="progress-fill"></div>';
