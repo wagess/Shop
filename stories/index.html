@@ -25,19 +25,30 @@
 <body class="ac-page">
     <div id="site-header-mount"></div>
 
-    <section class="ac-series py-13 px-6 md:py-16 md:px-13">
-        <div class="ac-series__head gap-6">
-            <div>
-                <p class="ac-eyebrow m-0">Stories</p>
-                <h1 class="ac-series__title m-0 mt-2">Exposition Photo</h1>
-            </div>
-        </div>
-        <p class="stories-subtitle mt-4">Découvrez mes histoires visuelles à travers des collections photographiques immersives</p>
-
+    <!-- Pas de titre de page (masthead "Stories"/"Exposition Photo" retiré
+         le 2026-12-13, demande PO : se rapprocher de courrierinternational
+         .com/stories — paddings resserrés, on va direct aux sections). -->
+    <section class="ac-series py-8 px-6 md:py-10 md:px-10">
         <!-- Section "Escapades" (voyages) — une des catégories du blog
-             Stories, voir js/stories.js ESCAPADE_COLLECTIONS. -->
-        <p class="ac-eyebrow m-0 mt-12">Escapades</p>
-        <div class="gallery gap-4 md:gap-6 mt-6" id="gallery"></div>
+             Stories, voir js/stories.js ESCAPADE_COLLECTIONS. Sous-titre de
+             section en .ac-series__title (36px) plutôt que .ac-eyebrow
+             (11px, trop petit — demande PO). -->
+        <h2 class="ac-series__title m-0">Escapades</h2>
+        <div class="gallery gap-3 md:gap-4 mt-4" id="gallery"></div>
+
+        <!-- Section "Micro-histoires" — même gabarit qu'Escapades (grille
+             + visionneuse swipe), chaque micro-histoire étant un résumé
+             condensé traité comme une série à part, voir js/stories.js
+             MICRO_HISTOIRES_SUMMARY. Le gabarit article long format
+             (micro-histoire.html, micro-histoires-data.js) existe mais est
+             volontairement inutilisé ici — conservé pour un futur blog.
+             Modèle de story à terme différent par section (ex. Escapades =
+             simple liste de photos, Micro-histoires = inspiré de Courrier
+             International avec slides texte+photo mixtes — voir
+             https://www.courrierinternational.com/stories/musique-prets-a-tout-pour-rencontrer-leur-audio-twin-spotify_294460),
+             designs Figma à venir, pas construit ici. -->
+        <h2 class="ac-series__title m-0 mt-10">Micro-histoires</h2>
+        <div class="gallery gap-3 md:gap-4 mt-4" id="microHistoiresGallery"></div>
     </section>
     <!-- Stories Viewer -->
     <div class="stories-viewer" id="storiesViewer">

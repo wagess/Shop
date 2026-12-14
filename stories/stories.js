@@ -16,9 +16,40 @@ const ESCAPADE_COLLECTIONS = [
 ];
 const PHOTOS_PER_ESCAPADE = 8;
 
+// Micro-histoires = même gabarit que les Escapades (visionneuse swipe,
+// légende courte par photo), chaque micro-histoire traitée comme une
+// série à part avec un résumé condensé — PAS le gabarit article long
+// format (micro-histoire.html/micro-histoires-data.js) : ces fichiers
+// sont volontairement conservés inutilisés pour un futur blog (demande
+// PO du 2026-12-13), le texte long n'est pas réutilisé ici. Résumé écrit
+// à partir du texte original (photographie.stephanewagner.com/la-chaise/),
+// pas du contenu inventé.
+const MICRO_HISTOIRES_SUMMARY = {
+    'la-chaise-buissonniere': {
+        title: 'La chaise buissonnière',
+        date: '5 juin 2026',
+        images: [
+            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0163.webp',
+            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0118-uai-1731x973.webp',
+            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0171-uai-1731x973.webp',
+            'https://www.photographie.stephanewagner.com/wp-content/uploads/2024/09/lightroom-0033-uai-1731x973.webp',
+        ],
+        captions: [
+            "Dans une roulotte abandonnée du Vermont, un vieux pupitre d'école mis en scène avec une précision troublante.",
+            "Sur le chemin, un cheval tout droit sorti d'une bande dessinée de Lucky Luke.",
+            "À l'intérieur, une mascarade silencieuse : un symbole d'apprentissage qu'on dirait oblitéré à dessein.",
+            "Je reste scotché à cette mise en scène, à fantasmer sur son avant… et son après.",
+        ],
+    },
+};
+
 // Rempli par loadEscapades() avant generateGallery() — voir DOMContentLoaded
-// en bas de fichier.
+// en bas de fichier. Les clés des Escapades et des Micro-histoires
+// cohabitent dans le même registre (nécessaire à openStory()), chaque
+// grille ne parcourt que ses propres clés (escapadeKeys / clés fixes de
+// MICRO_HISTOIRES_SUMMARY).
 let stories = {};
+let escapadeKeys = [];
 
 async function loadEscapades() {
     const entries = await Promise.all(ESCAPADE_COLLECTIONS.map(async ({ id, key, name, date }) => {
@@ -31,7 +62,8 @@ async function loadEscapades() {
             captions: photos.map(p => p.title || ''),
         }];
     }));
-    stories = Object.fromEntries(entries);
+    escapadeKeys = entries.map(([key]) => key);
+    Object.assign(stories, Object.fromEntries(entries), MICRO_HISTOIRES_SUMMARY);
 }
 
 // Variables globales
@@ -43,6 +75,7 @@ let touchEndX = 0;
 
 // Éléments DOM
 const gallery = document.getElementById('gallery');
+const microHistoiresGallery = document.getElementById('microHistoiresGallery');
 const storiesViewer = document.getElementById('storiesViewer');
 const storySlides = document.getElementById('storySlides');
 const storyProgress = document.getElementById('storyProgress');
@@ -58,7 +91,7 @@ const toast = document.getElementById('toast');
 // l'accueil et /series.html, /serie.html) : badge = date plutôt qu'un
 // numéro d'ordre, meta = catégorie ("Escapades") plutôt que période.
 function generateGallery() {
-    Object.keys(stories).forEach(storyId => {
+    escapadeKeys.forEach(storyId => {
         const story = stories[storyId];
         const card = document.createElement('div');
         card.className = 'story-card';
@@ -78,6 +111,35 @@ function generateGallery() {
             updateSlide();
         });
         gallery.appendChild(card);
+    });
+}
+
+// Grille "Micro-histoires" — même gabarit que generateGallery() (markup
+// .story-card + visionneuse swipe au clic) : chaque micro-histoire est
+// traitée comme une série à part avec un résumé condensé, pas comme un
+// article long format — voir MICRO_HISTOIRES_SUMMARY plus haut.
+function generateMicroHistoiresGallery() {
+    if (!microHistoiresGallery) return;
+    Object.keys(MICRO_HISTOIRES_SUMMARY).forEach(storyId => {
+        const story = stories[storyId];
+        const card = document.createElement('div');
+        card.className = 'story-card';
+        card.setAttribute('data-story', storyId);
+        card.innerHTML = `
+            <div class="story-card__image" style="background-image: url('${story.images[0]}')"></div>
+            <div class="story-card__gradient"></div>
+            <span class="story-card__badge py-2 px-3">📅 ${story.date}</span>
+            <div class="story-card__content p-8">
+                <p class="story-card__meta m-0">Micro-histoires — ${story.images.length} photos</p>
+                <h3 class="story-card__title mt-2">${story.title}</h3>
+            </div>
+        `;
+        card.addEventListener('click', () => {
+            currentSlideIndex = 0;
+            openStory(storyId);
+            updateSlide();
+        });
+        microHistoiresGallery.appendChild(card);
     });
 }
 
@@ -380,6 +442,7 @@ document.addEventListener('click', (e) => {
 window.addEventListener('DOMContentLoaded', async () => {
     await loadEscapades();
     generateGallery();
+    generateMicroHistoiresGallery();
 
     const urlParams = new URLSearchParams(window.location.search);
     const storyId = urlParams.get('story');

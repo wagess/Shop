@@ -22,17 +22,8 @@
    page qui l'ouvre.
    ========================================================================== */
 
-/* Spacing (py-13 px-6 md:py-16 md:px-13 — réutilise .ac-series, voir
-   pages/accueil.css) posé en classe utilitaire sur le HTML. */
-.stories-subtitle {
-    color: var(--color-text-secondary);
-    font-size: 16px;
-    line-height: 1.5;
-    max-width: 600px;
-}
-
-/* Spacing (gap-4 md:gap-6 mt-10 — 25px arrondi à l'index 6/24px, breakpoint
-   aligné à 700px, ex-768px) posé en classe utilitaire sur le HTML. */
+/* Spacing (gap-3 md:gap-4 mt-4 — breakpoint aligné à 700px, ex-768px) posé
+   en classe utilitaire sur le HTML. */
 .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
